@@ -1,0 +1,14 @@
+node_modules/
+.cache/
+.env
+.env.*
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.openai/
+*.pem
+*.key

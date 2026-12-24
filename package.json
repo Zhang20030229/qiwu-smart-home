@@ -1,0 +1,12 @@
+{
+  "name": "qiwu-smart-home",
+  "version": "1.0.0",
+  "private": true,
+  "description": "栖物 · 智能家居场景下的三维家庭收纳地图。按房间浏览柜子，用照片识别物品，按名称查找收纳位置。",
+  "keywords": ["smart-home", "home-inventory", "webgl", "3d-visualization"],
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/smoke.test.mjs"
+  }
+}

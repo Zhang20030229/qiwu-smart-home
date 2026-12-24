@@ -1,0 +1,443 @@
+#gallery {
+  position: absolute;
+  inset: var(--bar) 0 0;
+  z-index: 4;
+  background: #101a24;
+  display: flex;
+  flex-direction: column;
+  animation: enter 0.2s ease;
+}
+.galFrame {
+  max-width: 1640px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+.galHead {
+  background: #121e29;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 6px 20px #0001;
+  z-index: 1;
+}
+.galRow,
+.cabName,
+.tabs,
+.caption,
+.info {
+  display: flex;
+  align-items: center;
+}
+.galRow {
+  gap: 15px;
+  padding: 24px 0 17px;
+}
+#backHome,
+#locate,
+#editItem {
+  border: 1px solid #ffffff26;
+  background: #ffffff05;
+  border-radius: 9px;
+  font-size: 14px;
+  height: 39px;
+  padding: 0 14px;
+  color: #d2e0e8;
+}
+#backHome:hover,
+#locate:hover,
+#editItem:hover {
+  background: #60e9cb12;
+  border-color: #60e9cb66;
+  color: var(--teal);
+}
+#locate {
+  margin-left: auto;
+  color: var(--teal);
+}
+.cabName {
+  position: relative;
+  gap: 14px;
+  font-size: 19px;
+  color: #bccad4;
+}
+.cabName .slash {
+  color: #667b8b;
+  font-weight: 300;
+}
+.cabName h2 {
+  font-size: 27px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+.cabName svg {
+  width: 18px;
+  color: #a2bbc9;
+  margin-left: -7px;
+}
+.cabName select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.cabName option {
+  color: #eff4f9;
+  background: #142635;
+  font-size: 16px;
+}
+.cabName:focus-within {
+  outline: 1px solid var(--teal);
+  outline-offset: 5px;
+}
+.sep {
+  height: 23px;
+  border-left: 1px solid #ffffff26;
+  margin: 0 8px;
+}
+.count {
+  font-size: 14px;
+  color: #a6b9c9;
+  white-space: nowrap;
+}
+.tabs {
+  gap: 29px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.tabs button {
+  font-size: 15px;
+  gap: 7px;
+  color: #a6bac8;
+  height: 43px;
+  padding: 0 2px 10px;
+  position: relative;
+}
+.tabs button:hover,
+.tabs button.on {
+  color: var(--teal);
+}
+.tabs button.on:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--teal);
+}
+.tabs small {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.86;
+}
+#galleryScroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+#photoGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px;
+  padding: 25px 0 60px;
+}
+.photoCard {
+  display: block;
+  text-align: left;
+  width: 100%;
+  color: #edf5f7;
+  overflow: hidden;
+  border: 1px solid #ffffff17;
+  background: #1b2935;
+  border-radius: 14px;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s,
+    border-color 0.2s;
+}
+.photoCard:hover,
+.photoCard.found {
+  border-color: var(--teal);
+  box-shadow: 0 7px 25px #02080f40;
+  transform: translateY(-2px);
+  color: white;
+}
+.photoCard.found {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.picFrame,
+.preview {
+  display: block;
+  aspect-ratio: 1;
+  position: relative;
+  background: #f1efed;
+  overflow: hidden;
+}
+.shot {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  background-repeat: no-repeat;
+  background-color: #f0eeeb;
+}
+.shot.personal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.shot.placeholder {
+  display: grid;
+  place-items: center;
+}
+.shot.placeholder .art {
+  width: 56%;
+  height: auto;
+}
+.thumb {
+  overflow: hidden;
+}
+.picFrame em,
+.bigIcon,
+.viewer .close,
+.viewer #previous,
+.viewer #next {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: #11212cc9;
+  color: white;
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff40;
+}
+.picFrame em {
+  font: 500 14px/1.1 sans-serif;
+  left: 12px;
+  top: 12px;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+.bigIcon {
+  width: 34px;
+  height: 34px;
+  right: 11px;
+  top: 11px;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.bigIcon svg {
+  width: 16px;
+}
+.photoCard:hover .bigIcon,
+.photoCard:focus-visible .bigIcon {
+  opacity: 1;
+}
+.caption {
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 15px 15px;
+}
+.caption strong {
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.caption small {
+  font-size: 13px;
+  color: #a0b5c4;
+}
+.noRecords {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 80px 0;
+  color: var(--muted);
+}
+.noRecords > svg {
+  width: 48px;
+  height: 48px;
+}
+.noRecords p {
+  margin: 15px auto 22px;
+}
+dialog.viewer {
+  padding: 0;
+  width: min(540px, calc(100dvh - 145px), 94vw);
+  max-height: 95dvh;
+}
+.viewer .close,
+.viewer #previous,
+.viewer #next {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  margin: 0;
+}
+.viewer .close {
+  top: 13px;
+  right: 13px;
+}
+.viewer #previous,
+.viewer #next {
+  top: calc(50% - 60px);
+  left: 11px;
+}
+.viewer #next {
+  left: auto;
+  right: 11px;
+}
+.info {
+  padding: 18px 21px;
+  gap: 14px;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+}
+.info > div {
+  min-width: 0;
+}
+.info h2 {
+  font-size: 20px;
+  color: #fff;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+#editItem {
+  flex-shrink: 0;
+}
+#photoEditor {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 9px 0 16px;
+}
+#photoEditor .shot {
+  width: 90px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#photoEditor input {
+  display: none;
+}
+#photoEditor button {
+  color: var(--teal);
+}
+#photoError {
+  color: #ffb7a0;
+}
+#quantity:disabled {
+  color: #b0bfca;
+}
+@media (min-width: 1540px) {
+  #photoGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1230px) {
+  #photoGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+@media (max-width: 950px) {
+  #photoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  #photoGrid {
+    gap: 13px;
+    padding: 17px 0 42px;
+  }
+  .caption {
+    padding: 10px;
+    display: block;
+  }
+  .caption strong {
+    font-size: 14px;
+    display: block;
+  }
+  .caption small {
+    font-size: 12px;
+    display: block;
+    margin-top: 3px;
+  }
+  .galRow {
+    gap: 9px;
+    padding: 15px 0 11px;
+  }
+  .sep {
+    display: none;
+  }
+  .cabName {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .cabName h2 {
+    font-size: 19px;
+  }
+  .cabName svg {
+    margin-left: -4px;
+    width: 15px;
+  }
+  .count {
+    font-size: 13px;
+  }
+  #backHome,
+  #locate {
+    padding: 0 9px;
+    gap: 5px;
+    height: 34px;
+    font-size: 13px;
+  }
+  #locate span {
+    display: none;
+  }
+  .tabs {
+    gap: 18px;
+  }
+  .tabs button {
+    font-size: 14px;
+    gap: 5px;
+    height: 40px;
+    padding-bottom: 7px;
+  }
+  .tabs small {
+    font-size: 12px;
+  }
+  .photoCard {
+    border-radius: 11px;
+  }
+  .picFrame em {
+    left: 7px;
+    top: 7px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  .info {
+    padding: 14px;
+  }
+  .info h2 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 590px) {
+  #photoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 410px) {
+  .cabName > span {
+    display: none;
+  }
+  .count {
+    font-size: 12px;
+  }
+  .tabs {
+    gap: 16px;
+  }
+}

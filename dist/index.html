@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,viewport-fit=cover">
+<title>栖物 · 智能家居收纳地图</title>
+<meta name="description" content="智能家居场景演示。在三维户型中选择柜子，按分区浏览物品照片，搜索物品并定位收纳位置。"><meta name="theme-color" content="#101920">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="gallery.css">
+<script src="icons.js" defer></script><script src="render.js" defer></script><script src="objects.js" defer></script><script src="photos.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script><script src="gallery.js" defer></script></head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 40 42" fill="none" aria-hidden="true"><path fill="#63f4d4" d="m20 1 17 9.5-7 4L20 9l-10 5.5-7-4Z"/><path fill="#4fddbd" d="m3 14 7 4v10l10 5.6v7.8L3 31.7Z"/><path fill="#23bfa9" d="m37 14-7 4v10l-10 5.6v7.8l17-9.7Z"/><path fill="#a3ffe6" d="m20 13 7 4-7 4-7-4Z"/><path fill="#64edd0" d="m13 17 7 4v8l-7-4Z"/><path fill="#33c6aa" d="m27 17-7 4v8l7-4Z"/></svg>栖物</div>
+<button id="home" title="修改家的名称"><i data-lucide="house"></i><span>我的家</span><i data-lucide="pencil-line"></i></button>
+<div class="searchBox"><label><i data-lucide="search"></i><input id="search" autocomplete="off" placeholder="搜索物品或柜子" aria-label="搜索物品或柜子"><kbd>/</kbd></label>
+<div id="results" hidden></div></div>
+<div class="actions"><button id="inventory" title="物品清单"><i data-lucide="list"></i><span>物品清单</span></button><button class="primary" id="add" title="添加物品"><i data-lucide="plus"></i><span>添加物品</span></button></div>
+</header>
+<main>
+<canvas id="grid"></canvas><canvas id="view" aria-label="家庭三维模型，拖动旋转，滚轮缩放，点击柜子查看物品"></canvas>
+<div id="loading">正在载入家庭模型…</div>
+<div id="markers"></div>
+<div class="overview"><h1>全屋概览</h1><div id="stats"></div></div>
+<nav id="rooms" class="glass" aria-label="房间"></nav>
+<div id="switch"><div class="seg glass"><button class="on" id="three"><i data-lucide="box"></i>3D 视图</button><button id="plan"><i data-lucide="map"></i>俯视图</button></div>
+<button class="glass" id="tags" title="隐藏柜子标签" aria-label="切换柜子标签"><i data-lucide="tags"></i></button></div>
+<div class="tips"><i data-lucide="mouse"></i>拖动旋转<span></span>滚轮缩放<span></span>点击柜子查看</div>
+<div class="tools glass">
+<button id="out" title="缩小"><i data-lucide="minus"></i></button><button id="zoom" title="还原缩放">100%</button><button id="in" title="放大"><i data-lucide="plus"></i></button>
+<b></b><button id="rotate" title="向右旋转 45°"><i data-lucide="rotate-cw"></i></button><button id="reset" title="恢复全屋视角"><i data-lucide="scan"></i></button>
+<b></b><button id="full" title="全屏"><i data-lucide="maximize"></i></button>
+</div>
+<button id="compass" title="朝北对齐"><span>N</span><svg viewBox="0 0 30 42"><path d="M15 1 25 25 15 20 5 25Z" fill="#61f2d1"/><path d="M15 22 25 27 15 41 5 27Z" fill="#8d9ea9"/></svg></button>
+<aside class="glass" id="drawer" hidden></aside>
+</main><section id="gallery" aria-label="柜内照片" hidden></section>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+</body></html>
